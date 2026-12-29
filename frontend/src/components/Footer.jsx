@@ -1,5 +1,5 @@
 import React from 'react';
-import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa";
+import { FaGithub, FaLinkedinIn, FaGlobe } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import {
   Mail,
@@ -46,23 +46,33 @@ const Footer = () => {
           {/* SOCIAL ICONS */}
           <div className="flex gap-4 pt-2">
             {[
-              { icon: FaFacebookF, link: "https://facebook.com/" },
-              { icon: FaInstagram, link: "https://instagram.com/" },
-              { icon: FaLinkedinIn, link: "https://www.linkedin.com/in/niteshkumar864/" }
+              { icon: FaGithub, link: "https://github.com/nitesh-kumar864", name: "GitHub" },
+              { icon: FaGlobe, link: "https://nitesh-kumar-portfolio-five.vercel.app/", name: "Portfolio" },
+              { icon: FaLinkedinIn, link: "https://www.linkedin.com/in/niteshkumar864/", name: "LinkedIn" }
             ].map((item, i) => {
               const Icon = item.icon;
+
               return (
                 <a
                   key={i}
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center 
+                  aria-label={item.name}
+                  className="relative group w-12 h-12 flex items-center justify-center
                   bg-white/60 backdrop-blur border border-gray-200 shadow-md
-                  rounded-xl hover:shadow-xl hover:bg-primary hover:text-white 
+                  rounded-xl hover:shadow-xl hover:bg-primary hover:text-white
                   hover:border-primary transition-all cursor-pointer"
                 >
                   <Icon size={20} />
+
+                  {/* Tooltip */}
+                  <span className="absolute bottom-full mb-3 px-3 py-1.5
+                      bg-gray-900 text-white text-xs rounded-md whitespace-nowrap
+                      opacity-0 invisible group-hover:opacity-100
+                      group-hover:visible transition-all duration-200">
+                    {item.name}
+                  </span>
                 </a>
               );
             })}
@@ -179,19 +189,48 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* DISCLAIMER */}
-      <div className="text-center text-sm text-gray-500 mt-12 px-6">
-        <p>
-          <strong>Disclaimer:</strong> This platform is a demo healthcare appointment system created for educational purposes and does not represent an official medical service provider.
-        </p>
-      </div>
+     
+{/* DISCLAIMER */}
+<div className="text-center text-sm text-gray-500 mt-12 px-6">
+  <p>
+    <strong>Disclaimer:</strong> Medicare is a demo healthcare
+    appointment system developed for educational and portfolio purposes.
+  </p>
+</div>
 
-      {/* Bottom Line */}
-      <div className="bg-primary mt-6 py-3 shadow-lg shadow-primary/30">
-        <p className="text-center text-white text-sm">
-          © {new Date().getFullYear()} MediCare — All Rights Reserved.
-        </p>
-      </div>
+
+{/* Bottom Footer */}
+<div className="bg-primary mt-8 px-6 py-6 shadow-lg shadow-primary/20">
+
+  {/* Copyright */}
+  <p className="text-center text-white/75 text-sm">
+    © {new Date().getFullYear()} Medicare.
+    All rights reserved.
+  </p>
+
+  {/* Developer Identity */}
+  <div className="flex flex-col items-center mt-5">
+
+    <div className="flex items-center gap-2">
+      <span className="w-8 h-px bg-white/40"></span>
+
+      <span className="text-white/70 text-[11px] font-medium
+        uppercase tracking-[2px]">
+        Designed & Developed by
+      </span>
+
+      <span className="w-8 h-px bg-white/40"></span>
+    </div>
+
+    <h3 className="text-white text-xl font-bold mt-3
+      tracking-wide hover:scale-105 transition-transform duration-300">
+      Nitesh Kumar
+    </h3>
+
+
+  </div>
+</div>
+
 
     </div>
   );
